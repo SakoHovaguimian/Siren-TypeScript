@@ -1,0 +1,28 @@
+{
+    "name": "siren-ts",
+    "version": "1.0.0",
+    "description": "Siren TypeScript checks TypeScript and JavaScript without changing your files.",
+    "type": "module",
+    "license": "MIT",
+    "author": "Sako Hovaguimian",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/SakoHovaguimian/Siren-TypeScript.git"
+    },
+    "bin": {
+        "siren-ts": "bin/siren-ts.mjs"
+    },
+    "files": ["bin", "src"],
+    "exports": {
+        "./report": "./src/report.mjs"
+    },
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "scripts": {
+        "check": "node bin/siren-ts.mjs"
+    },
+    "dependencies": {
+        "typescript": "5.9.3"
+    }
+}

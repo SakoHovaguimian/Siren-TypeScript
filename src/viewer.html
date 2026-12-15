@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Siren · TypeScript</title>
+<style>
+:root{--ink:#212335;--text:#494e61;--soft:#656a7b;--accent:#1754ac;--wash:#eaf3ff;--line:#e4e5ec;--paper:#fff;--bg:#f7f7fa;--warn:#905012;--bar:#407eda}
+*{box-sizing:border-box}html{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select,a{cursor:pointer}button{background:none;border:0;padding:0}a{color:var(--accent);text-underline-offset:4px;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a48cfe;outline-offset:2px}button:disabled{cursor:default;opacity:.45}
+main,nav{width:min(1100px,92%);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--line)}nav,.row,.brand,.exports,.target,.tools,.stats,.pager{display:flex;align-items:center}nav{height:68px;justify-content:space-between}nav,.exports,.brand{gap:18px}.brand{font-weight:640;gap:10px}.brand svg{color:var(--accent)}.crumb{font-size:13px;color:var(--soft);font-weight:500;border-left:1px solid var(--line);padding-left:14px;margin-left:5px}.exports{font-size:13px;font-weight:560}.row{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.intro{margin:42px 0 24px}h1{font-size:clamp(28px,3.4vw,38px);letter-spacing:-1.5px;line-height:1.2;font-weight:690}.intro p{color:var(--soft);margin-top:7px;font-size:14px}
+.target{border:1px solid #d9dbe6;background:#eeeff4;border-radius:10px;padding:3px;gap:2px}.target button{padding:6px 15px;font-weight:550;border-radius:7px;font-size:13px;color:var(--text)}.target button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #1d14361b;color:var(--accent)}
+.stats,.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #22203303}.stats{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;padding:23px 0}.stats>div{padding:0 26px}.stats>div+div{border-left:1px solid var(--line)}.stats span,.stats small{display:block;color:var(--soft);font-size:13px}.stats span{font-weight:560;color:var(--text)}.stats b{font-size:34px;letter-spacing:-1px;line-height:1.45;font-weight:660}.stats>div:first-child b{color:var(--accent)}.stats small{font-size:12px}
+.sheet{margin:25px 0 20px}.tools{gap:14px;flex-wrap:wrap;padding:17px 20px}.tools h2{font-size:18px;letter-spacing:-.4px;margin-right:auto}.tools small{color:var(--soft);font-size:13px;font-weight:500;margin-left:5px}.tools label{display:flex;align-items:center;gap:6px;color:var(--text);font-size:13px}.tools input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}select,input[type=search],.plain{padding:8px 11px;background:#fff;border:1px solid #d9dae4;border-radius:8px;font-size:13px}input[type=search]{max-width:205px}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left}th,td{padding:12px 14px;border-top:1px solid #edecf2;font-size:14px}th{font-size:12px;font-weight:560;color:var(--soft);background:#fafafd;position:sticky;top:0;z-index:1;border-bottom:1px solid #eeedf2}td:first-child,th:first-child{padding-left:24px;width:86px}td:last-child,th:last-child{padding-right:22px}td:nth-child(3){width:24%}td:nth-child(4),td:nth-child(5){width:12%}td:nth-child(6){width:40px}.num{text-align:right}td button{font-weight:560;text-align:left}.code{font:500 12px ui-monospace,SFMono-Regular,monospace;color:var(--soft)}.rule{cursor:pointer}.rule:hover,.rule:focus-within{background:#f8f6ff}.rule:hover button{color:var(--accent)}.chev{font-size:20px;line-height:1;color:#858296}.meter{display:grid;grid-template-columns:1fr 54px;align-items:center;gap:14px}.meter i{width:100%;height:6px;background:#f2f0f9;border-radius:6px}.meter i span{display:block;background:var(--bar);height:100%;border-radius:6px}.zero{color:#9195a1;font-weight:400}.type{color:var(--soft);font-size:11px;margin-left:9px;white-space:nowrap}.reviews{color:var(--warn)}.empty{text-align:center;padding:36px;color:var(--soft)}.caption{font-size:13px;color:var(--soft);margin-bottom:32px;max-width:90ch}.foot{padding:12px 24px;color:var(--soft);font-size:12px;border-top:1px solid var(--line)}
+dialog{color:inherit;border:0;border-left:1px solid var(--line);margin:0 0 0 auto;max-height:100%;height:100%;width:min(740px,100vw);max-width:100%;padding:0;background:var(--bg);box-shadow:-15px 0 60px #110d2920}dialog::backdrop{background:#191a3352}.detail-head{padding:22px 26px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.detail-head h2{font-size:23px;letter-spacing:-.5px}.detail-head p{font-size:14px;color:var(--text);margin:12px 0 16px}.detail-head small{color:var(--soft)}.detail-head .row{gap:8px}#fileq{max-width:none;flex:1;min-width:90px}#severity{max-width:176px}.plain{font-weight:550}.plain:hover:not(:disabled){border-color:#8b7dcc;color:var(--accent)}.pager{gap:12px;justify-content:space-between;padding:14px 26px;font-size:13px;color:var(--soft)}#list{padding:0 24px 36px}
+.finding{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}.location{padding:14px 16px 0;color:var(--text);font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.finding p{padding:8px 16px 14px;font-size:14px}.badge{color:var(--accent);font-size:12px;font-weight:600;margin-right:8px}.badge.rev{color:var(--warn)}pre{background:#252735;color:#e3e2f1;margin:0;font:12px/1.85 ui-monospace,SFMono-Regular,monospace;padding:10px 0;overflow-x:auto;tab-size:4}pre div{display:block;min-width:100%;width:max-content;padding:0 16px 0 0}pre .focus{background:#443f61;color:#fff}pre span{display:inline-block;width:56px;text-align:right;padding-right:15px;color:#b5aecb;user-select:none}pre em{font-style:normal;color:#e6b576}code{font: .94em ui-monospace,monospace}
+@media(max-width:780px){.stats{grid-template-columns:1fr 1fr;row-gap:20px}.stats>div{padding:0 16px}.stats>div:nth-child(3){border:0}.intro{margin:26px 0 18px;align-items:flex-start;flex-direction:column}.tools h2{width:100%}.tools{gap:10px;padding:14px}.tools input[type=search]{flex:1;min-width:100px;max-width:unset}.meter{display:block}.meter i,.type,.chev,.crumb{display:none}td,th{padding:11px 6px;font-size:12px}td:first-child,th:first-child{padding-left:12px;width:44px}td:nth-child(3){width:auto}td:nth-child(6),th:nth-child(6){display:none}td:nth-child(5),th:nth-child(5){padding-right:12px}th{font-size:11px}.stats b{font-size:28px}.stats small{font-size:11px}.detail-head{padding:16px;position:static}.detail-head h2{font-size:19px}#list,.pager{padding-left:12px;padding-right:12px}.exports{gap:12px}.exports a:last-child,.exports a:first-child{display:none}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">Siren<span class="crumb">TypeScript</span></div>
+<div class="exports"><a href="by-rule.md">Table</a><a download href="rules.csv">Rules CSV ↓</a><a download href="findings.json">JSON ↓</a></div></nav></header>
+<main>
+<noscript><p class="intro">Enable JavaScript for filtering or open the <a href="by-rule.md">complete rule table</a>.</p></noscript>
+<div class="row intro"><div><h1>Lint findings</h1><p id="subtitle"></p></div>
+<div class="target" role="group" aria-label="Source targets"><button data-target="all" aria-pressed="true">All files</button><button data-target="code" aria-pressed="false">Code</button><button data-target="text" aria-pressed="false">Project files</button></div></div>
+<section class="stats" id="stats" aria-label="Current scope" aria-live="polite"></section>
+<section class="sheet" aria-label="Rules">
+<div class="tools"><h2>By rule <small id="count"></small></h2><label><input type="checkbox" id="hide">Checks only</label>
+<select id="filter" aria-label="Filter rule list"><option value="all">All rules</option><option value="errors">With violations</option><option value="reviews">With reviews</option><option value="zero">No findings</option></select>
+<input id="search" type="search" placeholder="Find rule or number" aria-label="Find rule or number"></div>
+<table><thead><tr><th><button data-sort="rule">Rule</button></th><th><button data-sort="title">Convention</button></th><th class="num"><button data-sort="errors">Violations ↓</button></th><th class="num"><button data-sort="errorFiles">Files</button></th><th class="num"><button data-sort="reviews">Reviews</button></th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="foot">Select any rule for the decision, file locations and code excerpts. File counts include violations only. Run <code>siren-ts --report</code> from the repository root to refresh.</div>
+</section>
+<p class="caption">Reviews never fail a scan. Rules marked Review only require a reader’s judgment. Scope entries explain which constructs a rule covers. Keep this report private because it includes source excerpts.</p>
+</main>
+<dialog id="details" aria-labelledby="detailTitle">
+<section class="detail-head"><div class="row"><small id="strength"></small><button class="plain" id="close">Close ×</button></div><h2 id="detailTitle"></h2><p id="decision"></p><div class="row"><input type="search" placeholder="Filter by file name or path" id="fileq" aria-label="Filter by file name or path"><select id="severity" aria-label="Diagnostic severity"><option value="all">All findings</option><option value="error">Violations</option><option value="review">Reviews</option></select></div></section>
+<section class="pager"><span id="range" aria-live="polite"></span><div><button class="plain" id="back">Previous</button> <button class="plain" id="next">Next</button></div></section><section id="list"></section>
+</dialog>
+<script id="snapshot" type="application/json">__REPORT_JSON__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("snapshot").textContent);
+const fmt = n => n.toLocaleString("en-US");
+const byID = new Map(data.rules.map(r => [r.rule,[]]));
+for(const f of data.findings) byID.get(f.rule).push(f);
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if(text !== undefined) n.textContent = text;
+  if(cls) n.className = cls;
+  return n;
+};
+let target="all", sortKey="errors", desc=true, selected, page=0, active;
+const perPage=16;
+const group = path => /\.[cm]?[jt]sx?$/.test(path) ? "code" : "text";
+const within = path => target==="all" || group(path)===target;
+const unique = (items,key) => new Set(items.map(i=>i[key])).size;
+function update(){
+  const files=data.files.filter(within);
+  const fileCount=fmt(files.length)+(files.length===1?" file":" files");
+  const rules=data.rules.filter(r=>!$("hide").checked||r.mode==="check");
+  const ids=new Set(rules.map(r=>r.rule));
+  const issues=data.findings.filter(f=>within(f.path)&&ids.has(f.rule));
+  const errors=issues.filter(f=>f.severity==="error");
+  const reviews=issues.length-errors.length;
+  const stats=[
+    ["Violations",errors.length,errors.length ? "Blocking" : "No violations"],
+    ["Files affected",unique(errors,"path"),"of "+fileCount],
+    ["Rules with violations",unique(errors,"rule"),"of "+rules.length+" rules in scope"],
+    ["Review items",reviews,"Nonblocking"]
+  ];
+  $("stats").replaceChildren(...stats.map(([label,value,description])=>{
+    const d=el("div");d.append(el("span",label),el("b",fmt(value)),el("small",description));return d;
+  }));
+  $("subtitle").textContent=data.checker+"  ·  Read-only snapshot  ·  "+fileCount;
+  active=rules.map(r=>{
+    const all=byID.get(r.rule).filter(f=>within(f.path));
+    const blocking=all.filter(f=>f.severity==="error");
+    return {...r,items:all,errors:blocking.length,reviews:all.length-blocking.length,errorFiles:unique(blocking,"path")};
+  });
+  render();
+}
+function render(){
+  const q=$("search").value.trim().toLowerCase().replace(/^rule\s*/,"");
+  const filter=$("filter").value;
+  const matches=active.filter(r=>((r.code+" "+r.title).toLowerCase().includes(q) || (q && +q===r.rule)) &&
+    (filter==="all"||filter==="zero" && !r.items.length||r[filter]>0));
+  matches.sort((a,b)=>{
+    const c=sortKey==="title"?a.title.localeCompare(b.title,"en"):a[sortKey]-b[sortKey];
+    return (desc?-c:c) || (sortKey==="errors"?b.reviews-a.reviews:0) || a.rule-b.rule;
+  });
+  $("count").textContent=matches.length+" shown";
+  const largest=Math.max(1,...matches.map(r=>r.errors));
+  const fragment=document.createDocumentFragment();
+  for(const r of matches){
+    const tr=el("tr",undefined,"rule");
+    const name=el("td"),button=el("button",r.title);
+    button.setAttribute("aria-label","Rule "+r.code+" "+r.title+", "+r.errors+" violations and "+r.reviews+" reviews");
+    name.append(button);
+    if(r.mode!=="check") name.append(el("span",r.mode==="scope"?"Scope":"Review only","type"));
+    const cell=el("td",undefined,"num"), meter=el("div",undefined,"meter");
+    const track=el("i"),color=el("span");
+    color.style.width=(100*r.errors/largest)+"%";
+    track.append(color);
+    meter.append(track,el("b",fmt(r.errors),r.errors?"":"zero"));cell.append(meter);
+    tr.append(el("td",r.code,"code"),name,cell,el("td",fmt(r.errorFiles),"num"+(r.errorFiles?"":" zero")),el("td",fmt(r.reviews),"num "+(r.reviews?"reviews":"zero")),el("td","›","chev"));
+    tr.onclick=()=>openRule(r);
+    fragment.append(tr);
+  }
+  if(!matches.length){const tr=el("tr"),td=el("td","No rules match these filters.","empty");td.colSpan=6;tr.append(td);fragment.append(tr)}
+  $("rows").replaceChildren(fragment);
+}
+function openRule(r){
+  selected=r;page=0;$("fileq").value="";$("severity").value="all";
+  $("strength").textContent="Rule "+r.code+"   ·   "+({check:"Automatic check",scope:"Scope",review:"Review only"})[r.mode];
+  $("detailTitle").textContent=r.title;
+  $("decision").replaceChildren(...r.decision.split(String.fromCharCode(96)).map((s,i)=>el(i%2?"code":"span",s)));
+  $("details").showModal();
+  detail();
+}
+function detail(){
+  const q=$("fileq").value.trim().toLowerCase(), severity=$("severity").value;
+  const hits=selected.items.filter(f=>(severity==="all"||f.severity===severity)&&f.path.toLowerCase().includes(q));
+  const start=page*perPage,end=Math.min(start+perPage,hits.length);
+
+  $("range").textContent=hits.length?fmt(start+1)+"–"+fmt(end)+" of "+fmt(hits.length)+"  ·  "+unique(hits,"path")+(unique(hits,"path")===1?" file":" files"):"No matching findings";
+  $("back").disabled=!page;$("next").disabled=end===hits.length;
+  const fragment=document.createDocumentFragment();
+  for(const f of hits.slice(start,end)){
+    const card=el("article",undefined,"finding");
+    const loc=el("div",f.path+":"+f.line+":"+f.column,"location");
+    const msg=el("p"),review=f.severity==="review";
+    msg.append(el("span",review?"Review":"Violation","badge"+(review?" rev":"")),document.createTextNode(f.message));
+    const snippet=el("pre");
+    const context=data.context[f.path];
+    const marks=new Set([f.line]);
+    const source=[...new Set([...marks].flatMap(n=>[n-1,n,n+1]))].filter(i=>context[i]!==undefined).sort((a,b)=>a-b);
+    const indents=source.map(i=>context[i]).filter(s=>s.trim()).map(s=>s.match(/^\s*/)[0].length);
+    const trim=Math.min(...indents,80);
+    let previous;
+    for(const n of source){
+      if(previous!==undefined && n>previous+1) snippet.append(el("div","…"));
+      previous=n;
+      const row=el("div",undefined,marks.has(n)?"focus":"");
+      const line=context[n];
+      row.append(el("span",String(n)));
+      if(n===f.line&&f.rule===94&&/\s+$/.test(line)){
+        row.append(document.createTextNode(line.trimEnd().slice(trim)),el("em",line.match(/\s+$/)[0].replace(/ /g,"·").replace(/\t/g,"→")));
+      }else row.append(document.createTextNode(line.slice(trim)));
+      snippet.append(row);
+    }
+    card.append(loc,msg,snippet);fragment.append(card);
+  }
+  if(!hits.length) fragment.append(el("p",selected.items.length?"No locations match these filters.":selected.mode==="review"?"Review this convention manually.":"No findings in this scope.","empty"));
+  $("list").replaceChildren(fragment);$("details").scrollTop=0;
+}
+document.querySelectorAll("[data-target]").forEach(btn=>btn.onclick=()=>{
+ target=btn.dataset.target;
+ document.querySelectorAll("[data-target]").forEach(b=>b.setAttribute("aria-pressed",b===btn));update();
+});
+document.querySelectorAll("[data-sort]").forEach(btn=>btn.onclick=()=>{
+ const key=btn.dataset.sort;
+ desc=key===sortKey?!desc:!["rule","title"].includes(key);sortKey=key;
+ document.querySelectorAll("[data-sort]").forEach(b=>{
+   b.textContent=b.textContent.replace(/ [↓↑]$/,"")+(b===btn?(desc?" ↓":" ↑"):"");
+ });
+ render();
+});
+$("search").oninput=render;$("filter").onchange=render;$("hide").onchange=update;
+$("fileq").oninput=$("severity").onchange=()=>{page=0;detail()};
+$("close").onclick=()=>$("details").close();
+$("details").onclick=e=>{if(e.clientX<$("details").getBoundingClientRect().left && e.target===$("details"))$("details").close()};
+$("back").onclick=()=>{page--;detail()};$("next").onclick=()=>{page++;detail()};
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,750 @@
+[
+    {
+        "rule": 0,
+        "title": "TypeScript syntax",
+        "decision": "Fix syntax errors before reviewing the affected file.",
+        "mode": "check"
+    },
+    {
+        "rule": 1,
+        "title": "Static imports",
+        "decision": "Keep static imports at the top after file headers and language directives.",
+        "mode": "check"
+    },
+    {
+        "rule": 2,
+        "title": "Import groups",
+        "decision": "Group startup imports, packages and local code in that order. The Obelisk preset groups shared application code separately before local imports.",
+        "mode": "check"
+    },
+    {
+        "rule": 3,
+        "title": "Import group spacing",
+        "decision": "Skip empty groups. Use one blank line between groups and none within.",
+        "mode": "check"
+    },
+    {
+        "rule": 4,
+        "title": "Final import gap",
+        "decision": "Leave one blank line before the next declaration or its attached comment.",
+        "mode": "check"
+    },
+    {
+        "rule": 5,
+        "title": "Import order",
+        "decision": "Sort each non-startup group by the written import path, ignoring case.",
+        "mode": "check"
+    },
+    {
+        "rule": 6,
+        "title": "Type-only imports",
+        "decision": "Keep matching paths together, regular imports before type-only imports.",
+        "mode": "check"
+    },
+    {
+        "rule": 7,
+        "title": "Named bindings",
+        "decision": "Alphabetize named bindings by original name, ignoring case. Keep aliases, `type` markers and module specifiers intact.",
+        "mode": "check"
+    },
+    {
+        "rule": 8,
+        "title": "Startup order",
+        "decision": "Preserve side effects and prerequisites. Keep startup imports before other imports.",
+        "mode": "check"
+    },
+    {
+        "rule": 9,
+        "title": "Static import scope",
+        "decision": "Only static imports. Leave dynamic imports, re-exports, constructors, route registrations and other executable code in place.",
+        "mode": "scope"
+    },
+    {
+        "rule": 10,
+        "title": "Import headings",
+        "decision": "Remove group headings. Preserve headers and explanatory comments.",
+        "mode": "check"
+    },
+    {
+        "rule": 11,
+        "title": "Container imports",
+        "decision": "In container.ts, separate feature imports by module with one blank line. Sort modules alphabetically, then paths within each module. routeRegistry.ts uses the ordinary feature group.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 12,
+        "title": "Block padding",
+        "decision": "Keep empty blocks compact. Use one blank line just inside each brace for a multiline statement or several statements. Keep a single short statement unpadded.",
+        "mode": "check"
+    },
+    {
+        "rule": 13,
+        "title": "Nested blocks",
+        "decision": "Count statements independently in each nested block and branch. Signature length does not affect body layout.",
+        "mode": "check"
+    },
+    {
+        "rule": 14,
+        "title": "Multiline statements",
+        "decision": "Leave one blank line above and below each multiline executable statement, including a multiline initializer, loop, `try`, `await` or `return`. Count the entire statement with its callbacks. Adjacent statements share the gap. Block padding counts. Keep attached comments with the statement. Never pad file edges.",
+        "mode": "check"
+    },
+    {
+        "rule": 15,
+        "title": "Response and repository helpers",
+        "decision": "Keep calls and declaration signatures for `sendSuccess`, `sendError` and `handleRepositoryError` on one line. Prepare long or expanded inputs first.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 16,
+        "title": "Cache loaders",
+        "decision": "Give every inline `getOrLoadAndSet` loader braces and an explicit value return, even for simple delegation. A nested function's return does not count. Review named and throw-only loaders.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 17,
+        "title": "Switch cases",
+        "decision": "Pad nonempty `switch` bodies and separate case groups with one blank line. Keep shared labels together and the first action against its label. Apply normal padding inside braced cases.",
+        "mode": "check"
+    },
+    {
+        "rule": 18,
+        "title": "Control flow braces",
+        "decision": "Always brace `if`, `else` and loop bodies, including short guards. Keep `else if` chains.",
+        "mode": "check"
+    },
+    {
+        "rule": 19,
+        "title": "Data literals",
+        "decision": "Leave no blank padding inside objects, arrays, schemas, type literals or data-only interfaces. Method interfaces and classes have separate rules.",
+        "mode": "check"
+    },
+    {
+        "rule": 20,
+        "title": "Router registration",
+        "decision": "Group related steps and leave one blank line between phases. For consecutive single-line statements, separate router construction from the first `.use()` and separate different routers. Keep consecutive `.use()` calls on the same router together. Multiline spacing takes priority.",
+        "mode": "check",
+        "presets": [
+            "hono"
+        ]
+    },
+    {
+        "rule": 21,
+        "title": "Repeated blank lines",
+        "decision": "Never leave multiple consecutive blank lines between actions.",
+        "mode": "check"
+    },
+    {
+        "rule": 22,
+        "title": "Named decisions",
+        "decision": "Name independent decisions in guards, queries, transforms and provider calls, especially when joining three or more checks with `&&` or `||`. Split conditions that have different failure reasons or consequences. Preserve short-circuiting, narrowing and order. See naming and domain decisions.",
+        "mode": "review"
+    },
+    {
+        "rule": 23,
+        "title": "Ternary alignment",
+        "decision": "Prefer a short inline ternary. When any part wraps, begin separate lines with `?` and `:` at the same indentation.",
+        "mode": "check"
+    },
+    {
+        "rule": 24,
+        "title": "Nested ternaries",
+        "decision": "Never nest a ternary in another ternary's condition or results. Use ordered `if` branches. Preserve evaluation order. Each callback has its own scope.",
+        "mode": "check"
+    },
+    {
+        "rule": 25,
+        "title": "Array results",
+        "decision": "Save array `map`, `flatMap`, `filter`, `find`, `some`, `every` and `reduce` results in a local `const` before returning, even with a named callback. Check the receiver type.",
+        "mode": "check"
+    },
+    {
+        "rule": 26,
+        "title": "Promises and callbacks",
+        "decision": "Also name new promises, promise chains, callback results, transaction and cache loader calls with callbacks, and returned functions or middleware closures. Name `Promise.all` on newly constructed inputs, `Promise.race` with callbacks and `Promise.resolve` on computed calls.",
+        "mode": "check"
+    },
+    {
+        "rule": 27,
+        "title": "Nested computations",
+        "decision": "Check nested objects, arrays, arguments and chains. Name the entire result or extract the callback computation. Apply this inside callbacks too. Convert an implicit arrow return to a block when it needs a local `const`.",
+        "mode": "check"
+    },
+    {
+        "rule": 28,
+        "title": "Result names",
+        "decision": "Name the value by purpose, such as `activeUsers` or `usersPage`.",
+        "mode": "review"
+    },
+    {
+        "rule": 29,
+        "title": "Async behavior",
+        "decision": "Preserve contextual types, including `new Promise<void>` where needed. Keep an existing `await` on the assignment in the same `try`/`catch`/`finally` scope. Never add an await to an unawaited return or serialize concurrent work. Verify errors and cleanup timing.",
+        "mode": "review"
+    },
+    {
+        "rule": 30,
+        "title": "Short returns",
+        "decision": "A single-line return touches one preceding short statement. Leave one blank line after two or more consecutive statements. Count upward to a gap or block start, ignoring the gap under review. Preserve intervening comments.",
+        "mode": "check"
+    },
+    {
+        "rule": 31,
+        "title": "Multiline return spacing",
+        "decision": "A preceding multiline statement always needs one blank line before the return. A multiline return also requires normal multiline statement spacing. Pad the enclosing expanded body independently.",
+        "mode": "check"
+    },
+    {
+        "rule": 32,
+        "title": "Simple returns",
+        "decision": "Simple values, plain data and ordinary calls without callbacks can return directly, including `Promise.resolve(value)` and `Promise.all(existingPromises)`. Simple expression arrows such as `user => user.id` can stay concise. See Rule 98 for merged objects.",
+        "mode": "scope"
+    },
+    {
+        "rule": 33,
+        "title": "Controller error arguments",
+        "decision": "Pass exactly `context` and the error to sendError. Put status on the error, for example `new BaseCustomError('Forbidden', 403)`. The helper throws an `HTTPException` and preserves one with an existing response.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 34,
+        "title": "Controller catch blocks",
+        "decision": "Throw domain errors inside controller `try` blocks. In every matching `catch (error)` call `sendError(context, error as Error)` with the original error. Guards before `try` may call it directly. Trace each failure through nested callbacks, guards and handlers to verify ownership checks, message, status and a single handling path.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 35,
+        "title": "Prisma query layout",
+        "decision": "Open nonempty Prisma options beside the query method. Give every top-level option its own line, even for one option. Close below the last option.",
+        "mode": "check",
+        "presets": [
+            "prisma"
+        ]
+    },
+    {
+        "rule": 36,
+        "title": "Prisma filters",
+        "decision": "Keep one or two plain filters on the `where:` line. Plain filters use literals, names, shorthand or simple field reads. Expand all other nonempty literal filters, including calls, arrays, operators, relations, composite keys, logical groups, computed keys and spreads. Put each filter and the closing brace on separate lines. This overrides the object expansion rule for the `where` object itself.",
+        "mode": "check",
+        "presets": [
+            "prisma"
+        ]
+    },
+    {
+        "rule": 37,
+        "title": "Shared query inputs",
+        "decision": "Name filters and data reused or built in steps inside their owning repository method. Single-use inputs can stay inline.",
+        "mode": "review",
+        "presets": [
+            "prisma"
+        ]
+    },
+    {
+        "rule": 38,
+        "title": "OpenAPI chains",
+        "decision": "Start each Zod `.openapi(...)` on a new line. Hono `.openapi(route, handler)` registers a route and follows call layout.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 39,
+        "title": "Exported schemas",
+        "decision": "Align the dot with `export` for exported schemas, even after other chained methods.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 40,
+        "title": "Field annotations",
+        "decision": "Indent field annotations four spaces deeper than the field. Align separate closing lines with the dot.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 41,
+        "title": "Duplicate annotations",
+        "decision": "Combine name and metadata in one annotation per chain. A field, its parent and a separately derived schema may each have one.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 42,
+        "title": "OpenAPI names and tags",
+        "decision": "Use title-cased words separated by hyphens, as in `User`, `Device-Info` and `Media-Upload-URL`. Keep `API`, `AI`, `HTTP`, `ID`, `FAQ`, `URL` and `S3` uppercase. Verify unfamiliar acronyms and brand spelling.",
+        "mode": "check",
+        "presets": [
+            "zod",
+            "hono"
+        ]
+    },
+    {
+        "rule": 43,
+        "title": "OpenAPI label scope",
+        "decision": "Apply this only to schema names and route tags. Preserve identifiers, enum values, filenames, HTTP paths, parameters and prose. Check client references before renaming published components.",
+        "mode": "scope",
+        "presets": [
+            "zod",
+            "hono"
+        ]
+    },
+    {
+        "rule": 44,
+        "title": "Enum models",
+        "decision": "Export each independent Zod enum from its own model file with its type and closely related constants. Prefer `z.infer` and the schema's `.enum` for runtime values. Verify that any separate TypeScript enum is needed and accepts the same values.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 45,
+        "title": "Inline enums",
+        "decision": "Reuse named schemas in fields, arrays, settings and routes. Never nest `z.enum` or `z.nativeEnum` inside another schema. Derive subsets with `.extract` or `.exclude`.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 46,
+        "title": "Enum defaults and text booleans",
+        "decision": "Share enums only when meaning and accepted values agree. Put `.default`, `.optional`, `.nullable` and `.nullish` on consuming fields. For environment or query text booleans use StringBooleanSchema and consume the parsed boolean. Only lowercase `true` and `false` are valid.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 47,
+        "title": "Enum choices",
+        "decision": "Open `z.enum([` on the declaration line, indent each choice on its own line and close with `])` below. Follow local final-comma style for enum lists. Preserve named lists, native enum references and accepted values.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 48,
+        "title": "Primary and foreign keys",
+        "decision": "Put primary IDs first, then foreign keys and other scalar IDs or ID arrays (`external_id`, `ownerId`, `notification_ids`). A UUID token alone does not make a field an ID.",
+        "mode": "check",
+        "presets": [
+            "zod",
+            "prisma"
+        ]
+    },
+    {
+        "rule": 49,
+        "title": "Schema field groups",
+        "decision": "Order groups as IDs → primitives → enums → dates and `deleted` → relationships. Arrays follow their element type. JSON, records, timezone names and numeric durations are primitives. Nested objects and object arrays are relationships. Resolve ambiguous keys, referenced types and generic callers. Lint uses a generic group only when all observed calls agree. Leave unresolved fields in place.",
+        "mode": "check",
+        "presets": [
+            "zod",
+            "prisma"
+        ]
+    },
+    {
+        "rule": 50,
+        "title": "Date fields",
+        "decision": "Within dates, put business dates and scheduling fields first, then `created_at`, `updated_at` and `deleted`. Include ISO date/time schemas and instant strings.",
+        "mode": "check",
+        "presets": [
+            "zod",
+            "prisma"
+        ]
+    },
+    {
+        "rule": 51,
+        "title": "Schema field spacing",
+        "decision": "Count explicit fields per shape. Up to five, use no blank lines. From six, leave exactly one blank line between nonempty groups and none within them. Omit group headings.",
+        "mode": "check",
+        "presets": [
+            "zod",
+            "prisma"
+        ]
+    },
+    {
+        "rule": 52,
+        "title": "Route schema spacing",
+        "decision": "Keep route-local Zod fields consecutive at every size, including nested requests and responses. Preserve field order and annotation layout.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 53,
+        "title": "Derived fields",
+        "decision": "Order only fields declared here. For `.pick`, `.omit` and `.partial` masks use the source field types. Preserve shared spreads, inheritance, `ModelLifecycleSchema` and composition through `.extend` or `.merge`.",
+        "mode": "review",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 54,
+        "title": "Prisma attributes",
+        "decision": "Keep single `@` attributes on their fields. Group Prisma `@@` attributes together one blank line below all fields. Close the model directly after the last attribute.",
+        "mode": "check",
+        "presets": [
+            "prisma"
+        ]
+    },
+    {
+        "rule": 55,
+        "title": "New fields",
+        "decision": "Compare the diff. Append fields within their groups, except a new primary ID goes first and new business dates precede lifecycle fields. Preserve existing relative order within groups.",
+        "mode": "review",
+        "presets": [
+            "zod",
+            "prisma"
+        ]
+    },
+    {
+        "rule": 56,
+        "title": "Schema dependencies",
+        "decision": "Append new models, enums and cases. Keep direct variants with the canonical model. Declare Zod dependencies before immediate use. Review lazy references separately.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 57,
+        "title": "Migration history",
+        "decision": "Preserve names, types, defaults, relations, attributes, coercions, optionality, nullability, validators, transforms, refinements, strictness and annotations. Formatting alone needs no migration. Never rewrite applied SQL. Migration checks flag changes, renames and deletions of existing `migration.sql` files against `HEAD` locally or `MIGRATION_BASE` in CI (PR base or pre-push commit). New files are allowed. An all-zero initial push skips comparison. Git cannot identify which migrations ran.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 58,
+        "title": "HTTP method order",
+        "decision": "Group methods by actual route verb, GET → POST → PUT → PATCH → DELETE. Keep logical order within groups and group internal methods by purpose. Lint traces routed controller calls. It assigns a multi-verb method only when one verb fits and matches a neighboring single-verb method. Review ambiguous placements.",
+        "mode": "check",
+        "presets": [
+            "hono"
+        ]
+    },
+    {
+        "rule": 59,
+        "title": "Method group spacing",
+        "decision": "Keep related one-line signatures together. Separate groups, or any pair where either signature wraps, with one blank line. Keep documentation attached.",
+        "mode": "check",
+        "presets": [
+            "hono"
+        ]
+    },
+    {
+        "rule": 60,
+        "title": "Interface padding",
+        "decision": "Leave exactly one blank line inside each brace of interfaces declaring methods, including mixed contracts. Data-only interfaces stay tight. Function-valued properties count as fields. Empty interfaces need no padding.",
+        "mode": "check"
+    },
+    {
+        "rule": 61,
+        "title": "Constructor fields",
+        "decision": "Declare stored fields above the constructor. Accept plain parameters and assign them inside, after any `super(...)` call. Never use constructor parameter properties or redeclare inherited fields just to forward inputs.",
+        "mode": "check"
+    },
+    {
+        "rule": 62,
+        "title": "Constructor parameters",
+        "decision": "Stack two or more constructor inputs, including optional and defaulted ones. End the first line with `constructor(`, indent each input four spaces, omit the final comma and align the closing parenthesis with `constructor`.",
+        "mode": "check"
+    },
+    {
+        "rule": 63,
+        "title": "Signed-in user",
+        "decision": "Always name the full signed-in user `userData`. Never use `viewer`. Lint checks direct bindings from `getUserFromContext`.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 64,
+        "title": "User identifiers",
+        "decision": "Use `userId` for a single signed-in ID, including optional reads and destructuring. When comparing identities, use `tokenUserId` for the signed-in ID and `userId` for the requested ID, or compare with a stored owner field. Preserve API keys such as `user_id`.",
+        "mode": "review",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 65,
+        "title": "Class inheritance",
+        "decision": "Keep `extends` and `implements` on the class name's line. Long lists may wrap after the keyword.",
+        "mode": "check"
+    },
+    {
+        "rule": 66,
+        "title": "Class padding",
+        "decision": "Leave one blank line inside both braces of every nonempty class, even with a single field. Empty classes can use `{}`.",
+        "mode": "check"
+    },
+    {
+        "rule": 67,
+        "title": "Class member order",
+        "decision": "Order fields, constructor, public or protected methods, then private helpers. Preserve initialization order and pair getters with setters.",
+        "mode": "review"
+    },
+    {
+        "rule": 68,
+        "title": "Service name spacing",
+        "decision": "Leave one blank line after a class `serviceName` field, including abstract fields. The closing gap counts.",
+        "mode": "check"
+    },
+    {
+        "rule": 69,
+        "title": "Fixed dependencies",
+        "decision": "Use `readonly` for fixed dependencies. Lint checks direct single-assignment constructor dependencies. Default to `private`, use `protected` for subclasses and `public` for outside access. A fixed reference may still have mutable contents.",
+        "mode": "check"
+    },
+    {
+        "rule": 70,
+        "title": "Method headings",
+        "decision": "Add an uppercase `MARK` above class and top-level object methods and accessors in module repositories, services, controllers and routes, `src/repositories/` and `src/services/`. Include abstract methods, mocks, model builders and named top-level service functions. Exempt constructors, interface signatures and nested callbacks.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 71,
+        "title": "Heading layout",
+        "decision": "Align all three lines with the declaration. Use 38 stars per border and one blank line below. Check that the label describes the method.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 72,
+        "title": "Model files",
+        "decision": "Give each independent model its own file. Keep tightly related parts such as a list and its items together. Review ownership before splitting.",
+        "mode": "review"
+    },
+    {
+        "rule": 73,
+        "title": "Inferred types",
+        "decision": "Keep a Zod schema, its inferred type and direct variations together. Lint checks direct `z.infer<typeof Schema>` aliases. Review provider schemas, shared bases and multiple parents.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 74,
+        "title": "Model projections",
+        "decision": "Name reusable projections in the owning model. Import them in repositories, services and controllers. Lint flags inline `Pick`, `Omit` and `NonNullable` over known domain models in consuming signatures. Review nested selections and intersections. Reuse DeviceTokenKey for the user ID and device token pair.",
+        "mode": "check",
+        "presets": [
+            "zod"
+        ]
+    },
+    {
+        "rule": 75,
+        "title": "Cron schedule comments",
+        "decision": "Put a `// Schedule:` comment directly above the registration method's opening `MARK` border. Lint checks direct job registrations. Review indirect registrations. Generic schedulers and lifecycle methods without their own schedule are exempt.",
+        "mode": "check",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 76,
+        "title": "Schedule accuracy",
+        "decision": "Match the actual frequency, days, time and execution timezone. Say when a schedule uses server-local time. Identify each job if schedules differ.",
+        "mode": "review",
+        "presets": [
+            "obelisk"
+        ]
+    },
+    {
+        "rule": 77,
+        "title": "Indentation characters",
+        "decision": "Indent with spaces. Preserve literal content in strings, templates, JSX and YAML script bodies.",
+        "mode": "check"
+    },
+    {
+        "rule": 78,
+        "title": "Indentation width",
+        "decision": "Use four spaces per level in existing and new files. Align siblings and closing delimiters with their opening line. Review unusual continuations and explicit alignment such as exported `.openapi`.",
+        "mode": "check"
+    },
+    {
+        "rule": 79,
+        "title": "Control parentheses",
+        "decision": "Use one space before control parentheses, including `if`, `for await`, `while`, `switch` and `catch (error)`. Keep `catch {}` without a binding.",
+        "mode": "check"
+    },
+    {
+        "rule": 80,
+        "title": "Call parentheses",
+        "decision": "Attach call parentheses to the preceding token, as in `load<User>(id)`, `notify?.(value)` and `new Cache(options)`. Review intervening comments.",
+        "mode": "check"
+    },
+    {
+        "rule": 81,
+        "title": "Inline commas",
+        "decision": "Use one space after each inline comma. Preserve comments and array holes.",
+        "mode": "check"
+    },
+    {
+        "rule": 82,
+        "title": "Operators",
+        "decision": "Space both inline sides of binary and assignment operators. Preserve line breaks, unary signs and evaluation order.",
+        "mode": "check"
+    },
+    {
+        "rule": 83,
+        "title": "Inline colons",
+        "decision": "Put one space after inline property and type colons. A type may start on the next line.",
+        "mode": "check"
+    },
+    {
+        "rule": 84,
+        "title": "Opening braces",
+        "decision": "Place the opening brace on the last line of the declaration or control heading.",
+        "mode": "check"
+    },
+    {
+        "rule": 85,
+        "title": "Branch layout",
+        "decision": "Join `} else {`, `} catch (error) {` and `} finally {`. Preserve intervening comments for review.",
+        "mode": "check"
+    },
+    {
+        "rule": 86,
+        "title": "Convention precedence",
+        "decision": "Use written rules first. For unspecified choices, follow the surrounding code.",
+        "mode": "review"
+    },
+    {
+        "rule": 87,
+        "title": "Optional semicolons",
+        "decision": "Omit optional semicolons in authored TypeScript and JavaScript, including examples. Keep classic `for` separators and guards such as `;[first] = values` when a line could continue the prior expression. Separate inline type members with commas. Match local quotes, prefer single quotes when uncertain, use double quotes to avoid escapes and template literals for interpolation.",
+        "mode": "check"
+    },
+    {
+        "rule": 88,
+        "title": "Signature layout",
+        "decision": "Stack two or more parameters in interfaces, services, controllers and repositories, including optional and defaulted parameters. Separate adjacent methods with one blank line if either signature wraps, before any attached documentation or `MARK`. Ordinary calls may stay inline. The three response and repository helpers always stay on one line.",
+        "mode": "check"
+    },
+    {
+        "rule": 89,
+        "title": "Multiline lists",
+        "decision": "In split parameter and argument lists, indent each input four spaces on its own line without gaps. Align the closing parenthesis on its own line. A break inside a callback or object alone does not split the list.",
+        "mode": "check"
+    },
+    {
+        "rule": 90,
+        "title": "Trailing commas",
+        "decision": "Use a trailing comma in object and array literals that close below the last item. Preserve array holes and the enum list exception. Omit trailing commas in wrapped inputs, including constructors and `new` calls.",
+        "mode": "check"
+    },
+    {
+        "rule": 91,
+        "title": "Statement layout",
+        "decision": "Give each statement its own line, below the opening brace and above the closing brace. Keep classic loop headers together. A case label may share its line with a brace.",
+        "mode": "check"
+    },
+    {
+        "rule": 92,
+        "title": "Change scope",
+        "decision": "Keep formatting changes within the scope of the work. Review the diff for unintended behavioral changes.",
+        "mode": "review"
+    },
+    {
+        "rule": 93,
+        "title": "Line endings",
+        "decision": "Use LF in code, docs and configuration. End every nonempty text file with exactly one newline. Leave zero-byte files empty.",
+        "mode": "check"
+    },
+    {
+        "rule": 94,
+        "title": "Trailing whitespace",
+        "decision": "Remove trailing spaces and tabs. Keep blank lines empty. Preserve literal data.",
+        "mode": "check"
+    },
+    {
+        "rule": 95,
+        "title": "Declaration spacing",
+        "decision": "Leave one blank line between top-level declarations, before any attached comment. Related short variable declarations or type aliases of the same kind may touch. Multiline initializers still require a gap. Keep separate topics apart.",
+        "mode": "check"
+    },
+    {
+        "rule": 96,
+        "title": "Object expansion",
+        "decision": "Expand objects with three or more entries unless every entry is shorthand. Count spreads and shorthand entries individually. Empty objects use `{}`. Smaller objects may expand for readability. Destructuring, type literals and interfaces follow their own rules.",
+        "mode": "check"
+    },
+    {
+        "rule": 97,
+        "title": "Domain names",
+        "decision": "Name the domain value and the distinction the reader needs. Pair `currentPermissions` with `requiredPermissions`, `currentVersion` with `minimumVersion` and `scheduledDeliveryCount` with `deliveredCount`. Qualify ambiguous IDs (`projectLocationId`) and options (`matchRule`). Use a question for a boolean, such as `hasRequiredPermissions` or `isDeliveryOverdue`. Preserve public keys, identifiers and the signed-in identity rules.",
+        "mode": "review"
+    },
+    {
+        "rule": 98,
+        "title": "Object spread precedence",
+        "decision": "Show how defaults, overrides and supplied values combine. Name the inputs and result. When field precedence matters, put the calculation in a named helper and make meaningful values such as `false` and `0` explicit. Lint rejects directly returned object literals made entirely of two or more spreads, including expression arrows. Other merges need review. Keep ordinary projections and optional fields simple.",
+        "mode": "check"
+    },
+    {
+        "rule": 99,
+        "title": "Model helpers",
+        "decision": "Put reusable predicates, transformations and named domain constants beside the owning schema and inferred type. Keep models serializable. For pure calculations, consider static methods on a `<Model>Helper` class with explicit inputs. Review mutation, hidden state and I/O. Keep stable wire values in one definition and derive types or constants from it.",
+        "mode": "review"
+    },
+    {
+        "rule": 100,
+        "title": "Service contracts",
+        "decision": "Name methods by their observable contract. `getActiveWorkspaceMember` filters inactive records, `isUserBlockedFromProject` returns a boolean, `resolveProjectPermissions` computes a value and `requireProjectPermission` enforces a rule. Distinguish full records from projections such as `getAssignedLocationIds`. Extract private service helpers for distinct responsibilities or branches with different sources. Keep authorization, I/O, transaction ownership and side effects in their established layers.",
+        "mode": "review"
+    },
+    {
+        "rule": 101,
+        "title": "Error boundaries",
+        "decision": "Give distinct failures meaningful internal reasons. Preserve the error type, public message, status and existing handling path. Keep private reasons in approved internal diagnostics. Review response metadata and logs for accidental disclosure. Do not convert a failed lookup into an absent record.",
+        "mode": "review"
+    },
+    {
+        "rule": 102,
+        "title": "Repository lookups",
+        "decision": "Pass filters first, then scope identifiers and options. Preserve ownership checks and the transaction. Distinguish an absent record from a failed query.",
+        "mode": "review"
+    },
+    {
+        "rule": 103,
+        "title": "Options",
+        "decision": "Give configurable behaviors a named options object. Preserve explicit false and zero values.",
+        "mode": "review"
+    }
+]
