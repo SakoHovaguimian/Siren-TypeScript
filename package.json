@@ -1,6 +1,6 @@
 {
     "name": "siren-ts",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Siren TypeScript checks TypeScript and JavaScript without changing your files.",
     "type": "module",
     "license": "MIT",
@@ -12,9 +12,15 @@
     "bin": {
         "siren-ts": "bin/siren-ts.mjs"
     },
-    "files": ["bin", "src"],
+    "files": [
+        "bin",
+        "src"
+    ],
     "exports": {
-        "./report": "./src/report.mjs"
+        "./report": {
+            "types": "./src/report.d.mts",
+            "default": "./src/report.mjs"
+        }
     },
     "engines": {
         "node": ">=22.12.0"

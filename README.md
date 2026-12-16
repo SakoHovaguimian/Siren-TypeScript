@@ -59,10 +59,10 @@ Here’s the output for the original file. The revised function passes.
 
 ## Install the command
 
-Use Node.js 22.12 or later. Install the [1.0.0 release](https://github.com/SakoHovaguimian/Siren-TypeScript/releases/tag/1.0.0) as a development dependency from GitHub.
+Use Node.js 22.12 or later. Install the [1.0.1 release](https://github.com/SakoHovaguimian/Siren-TypeScript/releases/tag/1.0.1) as a development dependency from GitHub.
 
 ```sh
-npm install --save-dev https://github.com/SakoHovaguimian/Siren-TypeScript/releases/download/1.0.0/siren-ts-1.0.0.tgz
+npm install --save-dev https://github.com/SakoHovaguimian/Siren-TypeScript/releases/download/1.0.1/siren-ts-1.0.1.tgz
 npx siren-ts --version
 npx siren-ts
 ```
@@ -100,6 +100,10 @@ Run `npm run lint` locally and in CI. Pass options after `--`, for example `npm 
 File filters keep the full project available for cross-file checks. Repeat `--file` or `--rule` to combine selections. Syntax errors still surface when filtering rules.
 
 Exit code **0** means the scan passed, **1** means violations remain and **2** means the scan could not finish.
+
+### Terminal output for custom checks
+
+Import `printCheck` from `siren-ts/report` to print a TypeScript summary. Pass the project name and an array of findings with `file`, one-based `line` and `column`, and `message`. The package includes TypeScript declarations and exports the `ReportFinding` type. The caller sets the exit code.
 
 ### The HTML report
 
