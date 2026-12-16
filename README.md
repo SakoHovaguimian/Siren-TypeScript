@@ -12,6 +12,8 @@ Run `siren-ts` from your project root. Each violation points to a file, line, co
 
 Siren uses the TypeScript compiler to follow references across files. It can tell an array’s `map` from an unrelated method with the same name. The [rule catalog](src/rules.json) covers 103 conventions, including optional framework checks, scope notes and manual review guidance.
 
+Open [the TypeScript rule guide](docs/index.html) in a browser to compare at least three examples per rule. Scroll through the snippets and diagnostics, or search for a specific case such as `flat map`. Each example has a direct link. The guide works offline and includes the syntax check (00) alongside the 103 conventions.
+
 ## Two rules in one function
 
 The harbor board needs the names of the ports that are open. Save this first example as `HarborBoard.ts`.
