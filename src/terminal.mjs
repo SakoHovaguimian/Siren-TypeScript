@@ -33,6 +33,17 @@ function printCoverage(result) {
         rows.push(muted('   ├─ Git        ') + `Migration base ${coverage.base}`)
     }
 
+    if (coverage.listRenderers !== undefined) {
+        rows.push(muted('   ├─ React      ') + count(coverage.listRenderers, 'named list renderer'))
+    }
+
+    if (coverage.clientEntries !== undefined) {
+
+        const entries = coverage.clientEntries === 1 ? '1 client entry' : coverage.clientEntries + ' client entries'
+        rows.push(muted('   ├─ Next.js    ') + entries + dot + count(coverage.serverOnlyModules, 'server-only module'))
+
+    }
+
     if (coverage.classes || coverage.interfaces || coverage.requiredMarks) {
 
         const marks = coverage.base ? dot + coverage.requiredMarks + ' MARK headers' : ''

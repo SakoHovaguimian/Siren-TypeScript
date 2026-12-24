@@ -10,7 +10,9 @@ import { checkProjectText } from './file-layout.mjs'
 import { checkImports } from './imports.mjs'
 import { checkInterface } from './interface-layout.mjs'
 import { checkMigrations } from './migrations.mjs'
+import { checkClientImports } from './next-boundaries.mjs'
 import { obeliskHelpers, projectPath } from './project.mjs'
+import { checkReactLists } from './react-lists.mjs'
 import { checkSource } from './source.mjs'
 
 export function scanProject(project, selection) {
@@ -19,6 +21,10 @@ export function scanProject(project, selection) {
     const checker = program.getTypeChecker()
     const diagnostics = createDiagnostics(selection)
     const obelisk = presets.has('obelisk')
+    const react = selection.acceptsRule(104)
+    const next = selection.acceptsRule(105)
+    const modules = []
+    const frontendOnly = selection.rules.every(item => item.rule === 104 || item.rule === 105)
     const { helpers, sendError } = obelisk ? obeliskHelpers(root, program) : { helpers: new Set() }
 
     const counts = {
@@ -36,6 +42,10 @@ export function scanProject(project, selection) {
         requiredMarks: 0,
         userObjects: 0,
         schedules: 0,
+    }
+
+    if (react) {
+        counts.listRenderers = 0
     }
 
     const context = {
@@ -93,6 +103,18 @@ export function scanProject(project, selection) {
 
         }
 
+        if (react && source.languageVariant === ts.LanguageVariant.JSX) {
+            counts.listRenderers += checkReactLists(source, root, checker, review)
+        }
+
+        if (next) {
+            modules.push({ source, review })
+        }
+
+        if (frontendOnly) {
+            return
+        }
+
         checkImports(source, file, presets, report)
         checkBlockLayout(source, source.text.split('\n'), presets, report)
         checkCodeSpacing(source, context, (line, message, column) => diagnostics.add(file, line, message, column))
@@ -107,6 +129,10 @@ export function scanProject(project, selection) {
 
     for (const path of codeFiles) {
         checkCode(path)
+    }
+
+    if (next) {
+        Object.assign(counts, checkClientImports(modules, root, checker))
     }
 
     // Declarations may precede their callers, route registrations or field writes.

@@ -1,5 +1,7 @@
 import ts from 'typescript'
 
+import { isArrayType } from './array-type.mjs'
+
 const arrayMethods = new Set(['map', 'flatMap', 'filter', 'find', 'some', 'every', 'reduce'])
 const chainMethods = new Set(['then', 'catch', 'finally'])
 
@@ -65,12 +67,29 @@ function checkLoader(node, report, review) {
 
 }
 
+function rendersJsx(branch) {
+
+    const value = ts.skipOuterExpressions(branch)
+    const result = ts.isArrowFunction(value) ? ts.skipOuterExpressions(value.body) : value
+
+    return ts.isJsxChild(result)
+
+}
+
 function checkChoice(node, report) {
 
-    const parent = ts.findAncestor(node.parent, item => ts.isConditionalExpression(item) || ts.isFunctionLike(item))
+    // A prop or child expression starts a new decision inside the rendered branch.
+    const parent = ts.findAncestor(
+        node.parent,
+        item => ts.isConditionalExpression(item) || ts.isFunctionLike(item) || ts.isJsxChild(item)
+    )
 
     if (parent && ts.isConditionalExpression(parent)) {
         report(node.questionToken, '#24  Replace the nested ternary with ordered if branches.')
+    }
+
+    if (rendersJsx(node.whenTrue) || rendersJsx(node.whenFalse)) {
+        return
     }
 
     const source = node.getSourceFile()
@@ -93,20 +112,6 @@ function checkChoice(node, report) {
     if (question.trim() || colon.trim() || question !== colon) {
         report(node.questionToken, '#23  Start separate lines with ? and : at the same indentation.')
     }
-
-}
-
-function arrayType(type, checker) {
-
-    if (type.isUnion()) {
-
-        const allArrays = type.types.every(member => arrayType(member, checker))
-        return allArrays
-
-    }
-
-    const base = checker.getBaseConstraintOfType(type) ?? type
-    return checker.isArrayType(base) || checker.isTupleType(base)
 
 }
 
@@ -137,7 +142,7 @@ function callRule(call, checker) {
 
         const type = checker.getNonNullableType(checker.getTypeAtLocation(receiver))
 
-        if (arrayMethods.has(name) && arrayType(type, checker)) {
+        if (arrayMethods.has(name) && isArrayType(type, checker)) {
             return 25
         }
 
@@ -177,14 +182,15 @@ function callRule(call, checker) {
 }
 
 // Examine the returned value, including its object fields, arguments and chains.
-// Each nested function has its own independent return check.
+// JSX props and children belong to the element. The source walk still checks
+// each callback's own returns, including concise arrows inside JSX.
 function computation(node, checker) {
 
     if (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) {
         return { node, rule: 26 }
     }
 
-    if (ts.isFunctionLike(node) || ts.isClassLike(node) || ts.isTypeNode(node)) {
+    if (ts.isFunctionLike(node) || ts.isClassLike(node) || ts.isTypeNode(node) || ts.isJsxChild(node)) {
         return
     }
 

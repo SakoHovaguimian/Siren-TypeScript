@@ -122,7 +122,7 @@ export function checkPunctuation(node, source, report) {
         space(node.left, node.operatorToken, operatorMessage, true)
         space(node.operatorToken, node.right, operatorMessage, true)
 
-    } else if (node.initializer || ts.isTypeAliasDeclaration(node)) {
+    } else if ((node.initializer && !ts.isJsxAttribute(node)) || ts.isTypeAliasDeclaration(node)) {
 
         const equals = token(node, kind.EqualsToken)
 

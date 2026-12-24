@@ -152,13 +152,13 @@
     {
         "rule": 23,
         "title": "Ternary alignment",
-        "decision": "Prefer a short inline ternary. When any part wraps, begin separate lines with `?` and `:` at the same indentation.",
+        "decision": "Prefer a short inline ternary. When it wraps, align `?` and `:` at the start of separate lines. Branches that return JSX directly or through a concise arrow may wrap the markup instead.",
         "mode": "check"
     },
     {
         "rule": 24,
         "title": "Nested ternaries",
-        "decision": "Never nest a ternary in another ternary's condition or results. Use ordered `if` branches. Preserve evaluation order. Each callback has its own scope.",
+        "decision": "Never nest a ternary in another ternary's condition or results. Use ordered `if` branches. Preserve evaluation order. Each callback, JSX prop and JSX child expression starts a separate decision.",
         "mode": "check"
     },
     {
@@ -176,7 +176,7 @@
     {
         "rule": 27,
         "title": "Nested computations",
-        "decision": "Check nested objects, arrays, arguments and chains. Name the entire result or extract the callback computation. Apply this inside callbacks too. Convert an implicit arrow return to a block when it needs a local `const`.",
+        "decision": "Check nested objects, arrays, arguments and chains. Name the entire result or extract the callback computation. JSX elements and fragments can return directly with inline props and children. Check each callback's own return separately. Convert an implicit arrow return to a block when it needs a local `const`.",
         "mode": "check"
     },
     {
@@ -618,7 +618,7 @@
     {
         "rule": 82,
         "title": "Operators",
-        "decision": "Space both inline sides of binary and assignment operators. Preserve line breaks, unary signs and evaluation order.",
+        "decision": "Space both inline sides of binary and assignment operators. Leave JSX attribute separators alone. Check operators inside JSX expressions. Preserve line breaks, unary signs and evaluation order.",
         "mode": "check"
     },
     {
@@ -746,5 +746,23 @@
         "title": "Options",
         "decision": "Give configurable behaviors a named options object. Preserve explicit false and zero values.",
         "mode": "review"
+    },
+    {
+        "rule": 104,
+        "title": "Named list renderers",
+        "decision": "When an array's `map` uses a named renderer, give its outer JSX element a stable key from the item. Use a keyed `Fragment` for multiple siblings. Review each rendered branch separately.",
+        "mode": "review",
+        "presets": [
+            "react"
+        ]
+    },
+    {
+        "rule": 105,
+        "title": "Client imports of server-only code",
+        "decision": "Follow runtime imports and re-exports from a `'use client'` entry to modules marked with `import 'server-only'`. Keep server work behind the boundary. Type-only dependencies and dedicated `'use server'` modules are outside this check.",
+        "mode": "review",
+        "presets": [
+            "next"
+        ]
     }
 ]

@@ -2,8 +2,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
 import ts from 'typescript'
 
-const settingKeys = new Set(['presets', 'project', 'include', 'exclude', 'disabledRules'])
-const presetNames = new Set(['obelisk', 'hono', 'prisma', 'zod'])
+import catalog from './rules.json' with { type: 'json' }
+
+const settingKeys = new Set(['presets', 'project', 'include', 'exclude', 'enabledRules', 'disabledRules'])
+const presetNames = new Set(['obelisk', 'hono', 'prisma', 'zod', 'react', 'next'])
 const extensions = ['.ts', '.tsx', '.cts', '.mts', '.js', '.mjs', '.cjs', '.jsx']
 const ignored = ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.build/**', '**/.git/**']
 
@@ -16,6 +18,44 @@ function validatePath(path) {
     if (typeof path !== 'string' || !path.trim() || isAbsolute(path) || path.split(/[\\/]/).includes('..')) {
         throw new Error(`Expected a path inside the project, received ${JSON.stringify(path)}.`)
     }
+
+}
+
+function projectRules(config, presets) {
+
+    if (config.enabledRules && config.disabledRules) {
+        throw new Error('Choose either enabledRules or disabledRules in .siren.json.')
+    }
+
+    const available = catalog.filter(item => {
+
+        const applies = !item.presets || item.presets.some(name => presets.has(name))
+        return item.rule && applies
+
+    })
+
+    const key = config.enabledRules ? 'enabledRules' : 'disabledRules'
+    const numbers = new Set(config[key])
+
+    for (const number of numbers) {
+
+        if (!Number.isInteger(number) || number < 1 || number > catalog.at(-1).rule) {
+            throw new Error(`${key} must contain rule numbers from 1 through ${catalog.at(-1).rule}.`)
+        }
+
+        if (config.enabledRules && !available.some(item => item.rule === number)) {
+            throw new Error(`Rule #${number} requires a matching preset in .siren.json.`)
+        }
+
+    }
+
+    const rules = available.filter(item => config.enabledRules ? numbers.has(item.rule) : !numbers.has(item.rule))
+
+    if (!rules.length) {
+        throw new Error('Enable at least one rule for the selected presets.')
+    }
+
+    return rules
 
 }
 
@@ -64,21 +104,8 @@ function settings(root) {
 
     }
 
-    const disabledRules = new Set(config.disabledRules)
-
-    for (const number of disabledRules) {
-
-        if (!Number.isInteger(number) || number < 1 || number > 103) {
-            throw new Error('disabledRules must contain rule numbers from 1 through 103.')
-        }
-
-    }
-
-    if (disabledRules.size === 103) {
-        throw new Error('Enable at least one rule in .siren.json.')
-    }
-
-    return { config, presets, disabledRules }
+    const rules = projectRules(config, presets)
+    return { config, presets, rules }
 
 }
 
@@ -108,13 +135,17 @@ function compilerSettings(root, project) {
 
 export function loadProject(root) {
 
-    const { config, presets, disabledRules } = settings(root)
+    const { config, presets, rules } = settings(root)
     const { options, fileNames, projectReferences } = compilerSettings(root, config.project)
     const obelisk = presets.has('obelisk')
     const exclude = [...ignored, ...(config.exclude ?? [])]
 
     if (presets.has('prisma')) {
         exclude.push('src/generated')
+    }
+
+    if (presets.has('next')) {
+        exclude.push('**/.next/**', 'out')
     }
 
     const includes = config.include ?? ['**/*']
@@ -141,7 +172,7 @@ export function loadProject(root) {
         projectReferences,
     })
 
-    return { root, program, presets, disabledRules, codeFiles, textFiles, schema }
+    return { root, program, presets, rules, codeFiles, textFiles, schema }
 
 }
 

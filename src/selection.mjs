@@ -1,11 +1,10 @@
 import { resolve } from 'node:path'
 
 import { projectPath } from './project.mjs'
-import catalog from './rules.json' with { type: 'json' }
 
 export function selectInputs(project, options) {
 
-    const { root, disabledRules, codeFiles, textFiles } = project
+    const { root, codeFiles, textFiles } = project
     const inputs = [...codeFiles, ...textFiles].map(path => projectPath(root, path))
     const paths = new Set()
 
@@ -32,17 +31,7 @@ export function selectInputs(project, options) {
 
     }
 
-    const enabled = catalog.filter(({ rule, presets }) => {
-
-        const applies = !presets || presets.some(name => project.presets.has(name))
-        return rule && !disabledRules.has(rule) && applies
-
-    })
-
-    if (!enabled.length) {
-        throw new Error('Enable at least one rule for the selected presets.')
-    }
-
+    const enabled = new Set(project.rules.map(item => item.rule))
     const selected = new Set()
 
     for (const list of options.rule ?? []) {
@@ -51,7 +40,7 @@ export function selectInputs(project, options) {
 
             const rule = Number(value)
 
-            if (!/^\d+$/.test(value) || !enabled.some(item => item.rule === rule)) {
+            if (!/^\d+$/.test(value) || !enabled.has(rule)) {
                 throw new Error(`Choose a rule enabled by the project settings. Received "${value}".`)
             }
 
@@ -62,11 +51,11 @@ export function selectInputs(project, options) {
     }
 
     function acceptsRule(rule) {
-        return !disabledRules.has(rule) && (!selected.size || selected.has(rule))
+        return enabled.has(rule) && (!selected.size || selected.has(rule))
     }
 
     const files = inputs.filter(acceptsPath)
-    const rules = enabled.filter(item => acceptsRule(item.rule))
+    const rules = project.rules.filter(item => acceptsRule(item.rule))
 
     return { acceptsPath, acceptsRule, files, rules }
 

@@ -356,7 +356,7 @@ export function checkSource(source, file, context, report, review) {
 
         }
 
-        if (presets.size && ts.isCallExpression(node)) {
+        if ((hono || prisma || zod) && ts.isCallExpression(node)) {
             checkCall(node)
         } else if (ts.isObjectLiteralExpression(node)) {
             checkObjectLayout(node, context, prismaLayouts, report)

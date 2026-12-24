@@ -10,9 +10,9 @@ For Swift and SwiftUI, use [Siren Swift](https://github.com/SakoHovaguimian/Sire
 
 Run `siren-ts` from your project root. Each violation points to a file, line, column and numbered rule. Make the suggested change and run the command again. Review notes call out decisions that need a reader’s judgment and never fail the scan.
 
-Siren uses the TypeScript compiler to follow references across files. It can tell an array’s `map` from an unrelated method with the same name. The [rule catalog](src/rules.json) covers 103 conventions, including optional framework checks, scope notes and manual review guidance.
+Siren uses the TypeScript compiler to follow references across files. It can tell an array’s `map` from an unrelated method with the same name. The [rule catalog](src/rules.json) covers 105 conventions, including optional framework checks, scope notes and manual review guidance.
 
-Open [the TypeScript rule guide](docs/index.html) in a browser to compare at least three examples per rule. Scroll through the snippets and diagnostics, or search for a specific case such as `flat map`. Each example has a direct link. The guide works offline and includes the syntax check (00) alongside the 103 conventions.
+Open [the TypeScript rule guide](docs/index.html) in a browser to compare at least three examples per rule. Scroll through the snippets and diagnostics, or search for a specific case such as `flat map`. Each example has a direct link. The guide works offline and includes the syntax check (00).
 
 ## Two rules in one function
 
@@ -59,15 +59,15 @@ Here’s the output for the original file. The revised function passes.
 
 ## Install the command
 
-Use Node.js 22.12 or later. Install the [1.0.1 release](https://github.com/SakoHovaguimian/Siren-TypeScript/releases/tag/1.0.1) as a development dependency from GitHub.
+Use Node.js 22.12 or later. Install the 1.0.2 archive as a development dependency from [GitHub Releases](https://github.com/SakoHovaguimian/Siren-TypeScript/releases) or build the same archive with `npm pack` in a local checkout.
 
 ```sh
-npm install --save-dev https://github.com/SakoHovaguimian/Siren-TypeScript/releases/download/1.0.1/siren-ts-1.0.1.tgz
+npm install --save-dev https://github.com/SakoHovaguimian/Siren-TypeScript/releases/download/1.0.2/siren-ts-1.0.2.tgz
 npx siren-ts --version
 npx siren-ts
 ```
 
-Keep `package-lock.json` with your project. A teammate or CI runner can use `npm ci` to install the same archive and verify its integrity.
+For a local archive, replace the URL with the path to `siren-ts-1.0.2.tgz`. Keep `package-lock.json` with your project. A teammate or CI runner can use `npm ci` to install the same archive and verify its integrity.
 
 ### Pin the command to a project
 
@@ -117,7 +117,7 @@ The viewer works offline. The same directory contains Markdown, CSV and JSON exp
 
 Siren reads `tsconfig.json` when present. Without a TypeScript configuration it scans TypeScript and JavaScript under the current directory, including JSX and TSX. Declaration files, dependencies, build output and coverage directories are excluded by default.
 
-An optional `.siren.json` chooses a compiler project, replaces the code input list or disables specific rules. Paths are relative to the project root. This example scans a server and its scripts while leaving generated code alone.
+An optional `.siren.json` chooses a compiler project, replaces the code input list or selects specific rules. Paths are relative to the project root. This example scans a server and its scripts while leaving generated code alone.
 
 ```json
 {
@@ -127,6 +127,8 @@ An optional `.siren.json` chooses a compiler project, replaces the code input li
     "disabledRules": [87]
 }
 ```
+
+Use `enabledRules` to run only the listed conventions, or `disabledRules` to remove conventions from the usual set. Choose one setting. Each enabled number must be available with your presets. The command-line `--rule` option narrows that selection further. Syntax errors always surface.
 
 ### Framework presets
 
@@ -144,8 +146,66 @@ The default scan works without a web framework, database or generated client. Ad
 | `prisma` | Query and filter layout for delegates under `generated/prisma`, plus model order in `prisma/schema.prisma` when present |
 | `zod` | Enum definitions, schema dependencies, OpenAPI annotations and field ordering |
 | `obelisk` | All three integrations plus Obelisk’s HTTP helpers, service conventions, configuration files and Git migration checks |
+| `react` | Review missing keys in JSX returned by named array renderers (104) |
+| `next` | Trace client imports to server-only modules (105) and exclude Next.js build output |
 
 For type-aware checks, install your project dependencies and generate your Prisma client before scanning. Siren reads source files without connecting to a database.
+
+### JSX and TSX
+
+JSX works in the default scan. Rule 82 checks the operator in `disabled={busy || saving}` and leaves the attribute separator alone. Rule 27 allows inline callbacks and children in returned JSX. Each callback's own return still gets checked.
+
+```tsx
+function renderAction() {
+
+    return ready ? (
+        <Button disabled={busy || saving} onClick={() => save()}>
+            {saving ? <Spinner /> : label}
+        </Button>
+    ) : null
+
+}
+```
+
+Rule 23 allows JSX branches to wrap this way. Rule 24 treats the child expression as a new decision. A nested ternary inside a single prop still gets checked.
+
+### React and Next.js with ESLint
+
+For a project where ESLint owns formatting and hook rules, keep the existing checks and add these two nonblocking reviews. Run `npx siren-ts --reviews` to see locations.
+
+```json
+{
+    "presets": ["react", "next"],
+    "include": ["src"],
+    "enabledRules": [104, 105]
+}
+```
+
+Each preset works independently. For React alone, select `["react"]` and `[104]`. Omitting `enabledRules` keeps the standard conventions, including four-space indentation and optional semicolon removal.
+
+**Rule 104** follows named callbacks such as `ports.map(renderPort)` to their definitions, including imports. It checks the outer element returned in each branch. The review points from the map call to the JSX that needs a key.
+
+```tsx
+function renderPort(port: Port) {
+    return <li key={port.id}>{port.name}</li>
+}
+
+const rows = ports.map(renderPort)
+
+export const list = <ul>{rows}</ul>
+```
+
+Siren recognizes arrays rendered directly or through a local constant in JSX children, components and render helpers. It skips inline callbacks, unknown spreads and unresolved renderers. Choose a stable key from the item. For multiple siblings, use an explicit keyed `Fragment`.
+
+**Rule 105** starts at a module's `'use client'` directive. It follows resolved imports, re-exports and literal dynamic imports within the scanned sources. When a path reaches `import 'server-only'`, the review includes the route to the marker.
+
+```text
+Map.tsx:3:28: review: #105  Client import reaches 'server-only' via Map.tsx → index.ts → status.ts:1. Keep server work outside the client module.
+```
+
+Keep server work in the parent and pass public data to the client. Type-only imports and dedicated `'use server'` modules stop the trace. Siren reports at the nearest client entry. Keep Next.js checks for route contracts, serialization and bundler behavior.
+
+The Next.js preset skips `.next/` and the root `out/` directory. Declaration files, including `next-env.d.ts`, are already excluded from lint inputs. Add custom output directories to `exclude`. Siren never runs your Next.js configuration.
 
 ### A Prisma example
 
